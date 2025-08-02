@@ -1,0 +1,210 @@
+body {
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Full viewport height */
+    background-color: #2c3e50; /* Dark blue background */
+    color: #ecf0f1; /* Light text color */
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box; /* Include padding in element's total width and height */
+}
+
+.container {
+    background-color: #34495e; /* Slightly lighter blue */
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    width: 100%; /* Take full width on small screens */
+    max-width: 400px; /* Max width for larger screens */
+    margin-top: 20px; /* Space from top */
+}
+
+h1 {
+    color: #e74c3c; /* Reddish title */
+    margin-bottom: 20px;
+    font-size: 2.5em; /* Responsive font size */
+}
+
+.game-modes {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.game-modes button {
+    background-color: #555;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+.game-modes button:hover:not(.active-mode) {
+    background-color: #777;
+}
+
+.game-modes button.active-mode {
+    background-color: #27ae60; /* Green for active mode */
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+#status {
+    font-size: 1.6em;
+    margin: 20px 0;
+    color: #ecf0f1;
+    min-height: 1.6em; /* Prevent layout shift when text changes */
+}
+
+#game-board-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+#game {
+    display: grid;
+    grid-template-columns: repeat(3, 100px); /* Fixed cell size for desktop */
+    grid-template-rows: repeat(3, 100px);
+    gap: 5px;
+    border: 3px solid #e74c3c; /* Border around the board */
+    border-radius: 8px;
+    background-color: #2c3e50; /* Darker background for cells */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.cell {
+    width: 100px;
+    height: 100px;
+    background-color: #34495e; /* Cell background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3.5em; /* Large font for X/O */
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    border-radius: 5px;
+}
+
+.cell:hover {
+    background-color: #4a658a; /* Lighter on hover */
+    transform: scale(1.02);
+}
+
+.cell.X {
+    color: #e74c3c; /* Red for X */
+}
+
+.cell.O {
+    color: #3498db; /* Blue for O */
+}
+
+/* Winning cell animation */
+.cell.winning {
+    animation: pulse 0.7s infinite alternate;
+    background-color: #2ecc71; /* Green highlight */
+}
+
+@keyframes pulse {
+    from { transform: scale(1); opacity: 1; }
+    to { transform: scale(1.05); opacity: 0.8; }
+}
+
+
+.score-board {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: #2c3e50;
+    border-radius: 8px;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.3);
+}
+
+.score-item {
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+#scoreX { color: #e74c3c; }
+#scoreO { color: #3498db; }
+#scoreDraws { color: #f39c12; } /* Orange for draws */
+
+#resetBtn {
+    background-color: #f39c12; /* Orange reset button */
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+#resetBtn:hover {
+    background-color: #e67e22; /* Darker orange on hover */
+    transform: translateY(-2px);
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2em;
+    }
+    #game {
+        grid-template-columns: repeat(3, 80px); /* Smaller cells on small screens */
+        grid-template-rows: repeat(3, 80px);
+        gap: 3px;
+    }
+    .cell {
+        width: 80px;
+        height: 80px;
+        font-size: 2.8em;
+    }
+    .container {
+        padding: 15px;
+    }
+    .game-modes button {
+        padding: 8px 12px;
+        font-size: 0.9em;
+    }
+    #status {
+        font-size: 1.4em;
+    }
+    .score-item {
+        font-size: 1em;
+    }
+    #resetBtn {
+        padding: 10px 20px;
+        font-size: 1em;
+    }
+}
+
+@media (max-width: 400px) {
+    #game {
+        grid-template-columns: repeat(3, 70px);
+        grid-template-rows: repeat(3, 70px);
+        gap: 2px;
+    }
+    .cell {
+        width: 70px;
+        height: 70px;
+        font-size: 2.5em;
+    }
+    .score-board {
+        flex-direction: column; /* Stack scores vertically on very small screens */
+        gap: 5px;
+    }
+}
